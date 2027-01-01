@@ -17,7 +17,7 @@
   `-0` 那个上界把**所有 `0.3.0` 的预发布版**（含 `0.3.0-rc.2`）都排除了；
   Desktop 判定 `status: incompatible / code: runtime-range`，而 `enabled` 仍是 `true`——保存的选择没丢，只是被禁用加载。
   核对升级指南与 `@deepseek-ai/dsh-system-prompt` 0.3.0-rc.2 源码：`section({ name, order, text })` 契约未变，无需改代码。
-  修法：`runtime` 放宽为 `">=0.1.1-rc.1 <0.4.0-0"`。
+  修法：`runtime` 改为 `">=0.1.1-rc.1"`（**不写上界**）。`1000.0.0.0` 不是合法 SemVer（只认 `主.次.修订` 三段）；不写上界等价于接受所有未来版本，以后不会再被版本门禁卡住。
 
 ### 文档
 
