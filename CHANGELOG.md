@@ -9,6 +9,16 @@
 
 ## [Unreleased]
 
+### 修复
+
+- **在 DSH 内核 `0.3.0-rc.2`（Desktop 8.0.1）上被兼容性判定禁用的问题。**
+  现象：插件完全没生效（系统提示里不再有中文思考段）。
+  根因：`dsh.compatibility.runtime` 写的是 `">=0.1.1-rc.1 <0.3.0-0"`。
+  `-0` 那个上界把**所有 `0.3.0` 的预发布版**（含 `0.3.0-rc.2`）都排除了；
+  Desktop 判定 `status: incompatible / code: runtime-range`，而 `enabled` 仍是 `true`——保存的选择没丢，只是被禁用加载。
+  核对升级指南与 `@deepseek-ai/dsh-system-prompt` 0.3.0-rc.2 源码：`section({ name, order, text })` 契约未变，无需改代码。
+  修法：`runtime` 放宽为 `">=0.1.1-rc.1 <0.4.0-0"`。
+
 ### 文档
 
 - **README 开头新增「官方已修复『全局约束失效』」的说明。**
